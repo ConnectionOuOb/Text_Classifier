@@ -1,3 +1,4 @@
+import tempfile
 import numpy as np
 from transformers import (
     AutoModelForSequenceClassification,
@@ -30,32 +31,32 @@ class ModelTrainer:
             examples["text"], padding="max_length", truncation=True, max_length=512
         )
 
-    def train(self, dataset, output_dir="results"):
+    def train(self, dataset):
         tokenized_datasets = dataset.map(self.tokenize_function, batched=True)
 
-        training_args = TrainingArguments(
-            output_dir=output_dir,
-            eval_strategy="epoch",
-            save_strategy="epoch",
-            learning_rate=2e-5,
-            per_device_train_batch_size=4,
-            per_device_eval_batch_size=4,
-            gradient_accumulation_steps=2,
-            num_train_epochs=3,
-            weight_decay=0.01,
-            load_best_model_at_end=True,
-            metric_for_best_model="mcc",
-            logging_dir=f"{output_dir}/logs",
-            fp16=True,
-        )
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            training_args = TrainingArguments(
+                output_dir=tmp_dir,
+                eval_strategy="epoch",
+                save_strategy="no",
+                learning_rate=2e-5,
+                per_device_train_batch_size=4,
+                per_device_eval_batch_size=4,
+                gradient_accumulation_steps=2,
+                num_train_epochs=3,
+                weight_decay=0.01,
+                fp16=True,
+                report_to="mlflow",
+            )
 
-        trainer = Trainer(
-            model=self.model,
-            args=training_args,
-            train_dataset=tokenized_datasets["train"],
-            eval_dataset=tokenized_datasets["validation"],
-            compute_metrics=self.compute_metrics,
-        )
+            trainer = Trainer(
+                model=self.model,
+                args=training_args,
+                train_dataset=tokenized_datasets["train"],
+                eval_dataset=tokenized_datasets["validation"],
+                compute_metrics=self.compute_metrics,
+            )
 
-        trainer.train()
+            trainer.train()
+
         return trainer, tokenized_datasets["validation"]

@@ -1,0 +1,5 @@
+transformers
+mlflow
+accelerate>=0.26.0
+boto3
+SentencePiece

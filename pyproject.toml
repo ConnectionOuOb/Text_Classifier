@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "accelerate>=1.12.0",
+    "boto3>=1.42.6",
     "datasets>=4.4.1",
     "evaluate>=0.4.6",
     "mlflow>=3.7.0",
@@ -17,9 +18,3 @@ dependencies = [
     "torch>=2.9.1",
     "transformers>=4.57.3",
 ]
-
-[[tool.uv.index]]
-name = "pytorch-cu130"
-url = "https://download.pytorch.org/whl/cu130"
-explicit = true
-

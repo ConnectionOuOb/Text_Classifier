@@ -10,3 +10,5 @@ setting.yaml
 **/*.pyzw
 **/*.pyzwz
 **/*.pyzwzw
+
+uv.lock

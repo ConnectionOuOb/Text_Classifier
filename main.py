@@ -40,7 +40,7 @@ def main():
 
         mlflow_handler.log_metrics(eval_result)
 
-        print("Saving model to MLflow...")
+        print("Saving model to MLflow (S3)...")
         mlflow_handler.log_model(trainer.model, trainer_wrapper.tokenizer)
 
     print("Training pipeline completed successfully.")
