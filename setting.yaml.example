@@ -1,0 +1,10 @@
+log_level: "INFO"
+model_tag: "REPO/ID"
+data_path: "PATH"
+mlflow:
+  tracking_uri: "http://MLFLOW_SERVER_IP:PORT"
+  s3_endpoint: "http://S3_SERVER_IP:PORT"
+  account: "ACCOUNT"
+  password: "PASSWORD"
+  name: "NAME"
+  tag: "TAG"
