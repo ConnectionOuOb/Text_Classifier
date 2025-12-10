@@ -12,3 +12,6 @@ setting.yaml
 **/*.pyzwzw
 
 uv.lock
+
+.env
+
