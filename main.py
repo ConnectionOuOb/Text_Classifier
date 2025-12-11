@@ -23,7 +23,7 @@ def main():
 
     trainer_wrapper = ModelTrainer(settings.model_name, label2id, id2label)
 
-    with mlflow_handler.start_run(run_name=mlflow_cfg.tag):
+    with mlflow_handler.start_run():
         mlflow_handler.log_params(
             {
                 "model_name": settings.model_name,

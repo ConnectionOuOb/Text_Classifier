@@ -1,3 +1,4 @@
+import torch
 import tempfile
 import numpy as np
 from transformers import (
@@ -10,13 +11,25 @@ from sklearn.metrics import accuracy_score, matthews_corrcoef
 
 
 class ModelTrainer:
-    def __init__(self, model_name, label2id, id2label):
+    def __init__(
+        self,
+        model_name,
+        label2id,
+        id2label,
+    ):
         self.model_name = model_name
         self.label2id = label2id
         self.id2label = id2label
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name, use_fast=False)
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            model_name,
+            use_fast=False,
+        )
         self.model = AutoModelForSequenceClassification.from_pretrained(
-            model_name, num_labels=len(label2id), id2label=id2label, label2id=label2id
+            model_name,
+            torch_dtype=torch.bfloat16,
+            num_labels=len(label2id),
+            id2label=id2label,
+            label2id=label2id,
         )
 
     def compute_metrics(self, eval_pred):
@@ -45,7 +58,8 @@ class ModelTrainer:
                 gradient_accumulation_steps=2,
                 num_train_epochs=3,
                 weight_decay=0.01,
-                fp16=True,
+                fp16=False,
+                bf16=True,
                 report_to="mlflow",
             )
 
